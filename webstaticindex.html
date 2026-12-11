@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CYBERX — Склад</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#e03131">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CYBERX">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">CYBER <span>X</span></div>
+  <nav>
+    <button data-tab="stock" class="active">Склад</button>
+    <button data-tab="hoz">Хоз.</button>
+    <button data-tab="hook">Кальяны</button>
+  </nav>
+  <button id="install" hidden>Установить</button>
+</header>
+
+<main>
+  <section id="tab-stock" class="tab active">
+    <div class="bar">
+      <input id="search" placeholder="Поиск по названию…">
+      <select id="cat"><option>Все категории</option></select>
+      <button id="add-btn" class="primary">＋ Товар</button>
+    </div>
+    <div id="stock-list" class="list"></div>
+  </section>
+  <section id="tab-hoz" class="tab"><div id="hoz-list" class="list"></div></section>
+  <section id="tab-hook" class="tab"><div id="hook-list" class="list"></div></section>
+</main>
+
+<!-- модалка добавления -->
+<dialog id="add-dialog">
+  <form method="dialog">
+    <h3>Новый товар</h3>
+    <label>Название <input id="f-name" required></label>
+    <label>Категория <input id="f-cat" list="cats" required></label>
+    <datalist id="cats"></datalist>
+    <label>Кол-во <input id="f-qty" type="number" min="1" value="1" required></label>
+    <label>Срок годности <input id="f-exp" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" required></label>
+    <p class="err" id="f-err"></p>
+    <menu>
+      <button value="cancel">Отмена</button>
+      <button id="f-save" value="default" class="primary">Добавить</button>
+    </menu>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

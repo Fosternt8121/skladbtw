@@ -1,0 +1,61 @@
+:root{
+  --bg:#0d0d10; --panel:#121216; --card:#1b1b22; --fg:#e9e9ee;
+  --muted:#9a9aa6; --red:#e03131; --green:#2b8a3e; --orange:#ff9800;
+  --yellow:#e8c547; --input:#17171c; --bd:#2a2a33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:var(--panel);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+.brand{font-weight:900;font-size:20px;letter-spacing:1px}
+.brand span{color:var(--red)}
+nav{display:flex;gap:6px;flex:1;overflow-x:auto}
+nav button{background:transparent;border:0;color:var(--muted);padding:8px 14px;
+  border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
+nav button.active{background:rgba(224,49,49,.2);color:var(--fg)}
+#install{background:var(--red);border:0;color:#fff;padding:8px 14px;border-radius:999px;
+  font-weight:600;cursor:pointer}
+main{padding:12px 16px}
+.tab{display:none}.tab.active{display:block}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{background:var(--input);border:1px solid var(--bd);color:var(--fg);
+  padding:10px 14px;border-radius:999px;font-size:14px;outline:none;flex:1;min-width:120px}
+input:focus,select:focus{border-color:var(--red)}
+button.primary{background:var(--red);border:0;color:#fff;padding:10px 16px;
+  border-radius:999px;font-weight:600;cursor:pointer}
+button.primary:active{filter:brightness(.85)}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;border-left:4px solid var(--bd)}
+.card.bad{border-color:var(--red)}
+.card.soon{border-color:var(--orange)}
+.card.warn{border-color:var(--yellow)}
+.card.ok{border-color:var(--green)}
+.card .info{flex:1;min-width:0}
+.card .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.card .qty{font-weight:700;font-size:18px;text-align:right;min-width:40px}
+.card .sell{background:var(--green);border:0;color:#fff;padding:8px 12px;
+  border-radius:999px;font-size:13px;cursor:pointer}
+.card .sell:disabled{background:var(--bd);color:var(--muted)}
+dialog{border:0;background:var(--panel);color:var(--fg);border-radius:18px;
+  padding:20px;max-width:420px;width:90vw}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 12px}
+dialog label{display:block;margin-bottom:10px;font-size:13px;color:var(--muted)}
+dialog label input{width:100%;margin-top:4px;border-radius:10px;padding:10px 12px}
+dialog menu{display:flex;gap:8px;justify-content:flex-end;margin:14px 0 0;padding:0}
+dialog menu button{background:var(--bd);border:0;color:var(--fg);padding:10px 16px;
+  border-radius:999px;cursor:pointer}
+dialog menu button.primary{background:var(--red);color:#fff}
+.err{color:var(--red);font-size:12px;min-height:16px;margin:4px 0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--card);color:var(--fg);padding:12px 20px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:14px;z-index:100}
+@media (max-width:480px){
+  header{flex-wrap:wrap}
+  .brand{font-size:16px}
+}

@@ -1,0 +1,15 @@
+Склад УЧЕТ/
+  sklad.py
+  sklad.db
+  web/
+    app.py
+    requirements.txt
+    run_web.bat
+    static/
+      index.html
+      app.js
+      style.css
+      manifest.json
+      service-worker.js
+      icons/icon-192.png
+      icons/icon-512.png
